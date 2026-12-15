@@ -1,6 +1,6 @@
 /*!
-  * Bootstrap tooltip.js v4.3.1 (https://getbootstrap.com/)
-  * Copyright 2011-2019 The Bootstrap Authors (https://github.com/twbs/bootstrap/graphs/contributors)
+  * Bootstrap tooltip.js v4.3.1-oro6 (https://getbootstrap.com/)
+  * Copyright 2011-2026 The Bootstrap Authors (https://github.com/twbs/bootstrap/graphs/contributors)
   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
   */
 (function (global, factory) {
@@ -397,7 +397,9 @@
         var tip = this.getTipElement();
         var tipId = Util.getUID(this.constructor.NAME);
         tip.setAttribute('id', tipId);
-        this.element.setAttribute('aria-describedby', tipId);
+
+        this._setAriaDescribedBy(tipId);
+
         this.setContent();
 
         if (this.config.animation) {
@@ -487,7 +489,7 @@
 
         _this2._cleanTipClass();
 
-        _this2.element.removeAttribute('aria-describedby');
+        _this2._removeAriaDescribedBy();
 
         $(_this2.element).trigger(_this2.constructor.Event.HIDDEN);
 
@@ -620,6 +622,14 @@
 
     _proto._getAttachment = function _getAttachment(placement) {
       return AttachmentMap[placement.toUpperCase()];
+    };
+
+    _proto._setAriaDescribedBy = function _setAriaDescribedBy(tipId) {
+      this.element.setAttribute('aria-describedby', tipId);
+    };
+
+    _proto._removeAriaDescribedBy = function _removeAriaDescribedBy() {
+      this.element.removeAttribute('aria-describedby');
     };
 
     _proto._setListeners = function _setListeners() {
